@@ -1,0 +1,8 @@
+.venv/
+outputs/
+rec_mock/
+__pycache__/
+.pytest_cache/
+part13_structured/expenses.csv
+part13_structured/eval_result.json
+part15_production/calls.jsonl

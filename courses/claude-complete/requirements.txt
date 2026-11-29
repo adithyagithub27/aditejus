@@ -1,0 +1,5 @@
+# pinned and checked 2026-11-15 (PyPI)
+anthropic==2.8.0
+pydantic>=2.13,<3
+mcp==2.3.0
+pytest>=9,<10

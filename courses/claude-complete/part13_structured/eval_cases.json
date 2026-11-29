@@ -1,0 +1,10 @@
+[
+  {"text": "I was charged twice for order 4471, please return my money", "label": "billing"},
+  {"text": "The app crashes every time I open my cart", "label": "technical"},
+  {"text": "I forgot my password and the verification code never arrives", "label": "account"},
+  {"text": "Do you deliver to Lakeside?", "label": "other"},
+  {"text": "My invoice shows the wrong tax ID", "label": "billing"},
+  {"text": "Search is very slow since yesterday's update", "label": "technical"},
+  {"text": "My account got locked after three tries", "label": "account"},
+  {"text": "Can I change the delivery time slot to evening?", "label": "other"}
+]
