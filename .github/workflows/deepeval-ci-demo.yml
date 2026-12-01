@@ -1,0 +1,102 @@
+# Course demo (DeepEval expansion, section 22): a CI gate that does not flake, with a free local judge.
+# Only runs when something under courses/deepeval-ci-demo/ changes. No secrets, no API keys.
+name: deepeval-ci-demo
+
+on:
+  push:
+    paths: ["courses/deepeval-ci-demo/**"]
+  pull_request:
+    paths: ["courses/deepeval-ci-demo/**"]
+  workflow_dispatch:
+    inputs:
+      flaky_demo:
+        description: "Flaky-gate demo: judge the same unchanged outputs N times with single-run gating (0 = off)"
+        default: "0"
+        required: false
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: courses/deepeval-ci-demo
+
+env:
+  DEEPEVAL_TELEMETRY_OPT_OUT: "1"
+  ERROR_REPORTING: "0"
+  OLLAMA_VERSION: "0.12.6"
+  OLLAMA_MODELS: /home/runner/ollama-models
+  JUDGE_MODEL: "qwen2.5:3b"
+
+jobs:
+  code-checks:
+    name: tier 1 - code checks (every change)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: courses/deepeval-ci-demo/requirements.txt
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+
+  judge-gate:
+    name: tier 2 - local judge (advisory, never blocks)
+    needs: code-checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: courses/deepeval-ci-demo/requirements.txt
+      - run: pip install -r requirements.txt
+
+      - name: Cache Ollama model files
+        id: model-cache
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/ollama-models
+          key: ollama-${{ env.OLLAMA_VERSION }}-${{ env.JUDGE_MODEL }}
+
+      - name: Install Ollama (pinned version) and start it as the runner user
+        run: |
+          start=$(date +%s)
+          curl -fsSL https://ollama.com/install.sh | sh
+          sudo systemctl stop ollama || true
+          mkdir -p "$OLLAMA_MODELS"
+          nohup ollama serve > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          for i in $(seq 1 60); do curl -sf localhost:11434/api/tags >/dev/null && break; sleep 1; done
+          echo "ollama install+start: $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
+          ollama --version
+
+      - name: Pull the judge model (skipped files come from the cache)
+        run: |
+          start=$(date +%s)
+          ollama pull "$JUDGE_MODEL"
+          echo "model pull (cache hit: ${{ steps.model-cache.outputs.cache-hit }}): $(( $(date +%s) - start )) s" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Advisory judge score (3 repeats per case, Wilson pass rate)
+        if: ${{ github.event.inputs.flaky_demo == '' || github.event.inputs.flaky_demo == '0' }}
+        run: |
+          python -m pytest -q -m judge -s
+          { echo "advisory judge result:"; cat judge_results.json; } | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Flaky-gate demo (same outputs, single-run gate, judge temperature 0.8)
+        if: ${{ github.event.inputs.flaky_demo != '' && github.event.inputs.flaky_demo != '0' }}
+        env:
+          JUDGE_TEMPERATURE: "0.8"
+        run: python gate_passrate.py --single-runs ${{ github.event.inputs.flaky_demo }}
+
+      - name: Keep the raw results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: judge-results
+          path: courses/deepeval-ci-demo/judge_results.json
+          if-no-files-found: ignore

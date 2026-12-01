@@ -1,0 +1,12 @@
+[
+  {"id": "C01", "input": "What is your refund policy?", "facts": ["30-day", "5-7 business days"]},
+  {"id": "C02", "input": "Can I get my money back?", "facts": ["30-day"]},
+  {"id": "C03", "input": "How much do your plans cost?", "facts": ["$9.99", "$29.99"]},
+  {"id": "C04", "input": "What is the price of the Pro plan?", "facts": ["$29.99"]},
+  {"id": "C05", "input": "How can I contact support?", "facts": ["email and chat", "weekdays"]},
+  {"id": "C06", "input": "What are your support hours?", "facts": ["9am to 6pm"]},
+  {"id": "C07", "input": "I forgot my password, how do I reset it?", "facts": ["Settings", "Reset password"]},
+  {"id": "C08", "input": "How do I cancel my subscription?", "facts": ["Settings", "Billing"]},
+  {"id": "C09", "input": "Will I lose access immediately if I cancel?", "facts": ["end of the billing period"]},
+  {"id": "C10", "input": "Do you have a lawyer I can talk to?", "facts": ["human agent"]}
+]
