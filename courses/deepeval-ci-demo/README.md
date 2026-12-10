@@ -1,5 +1,9 @@
 # DeepEval CI demo: a gate that does not flake, with a free local judge
 
+<!-- ADITEJUS-COURSE-LINK -->
+> Full video course on Udemy: [Testing AI Agents with Python: LLM Evaluation with DeepEval](https://www.udemy.com/course/testing-ai-agents-with-python-llm-evaluation-with-deepeval/?couponCode=REDDIT-NOV-FREE), coupon valid until Dec 23 2026, 10:29 IST (free for the first 100 learners).
+<!-- /ADITEJUS-COURSE-LINK -->
+
 Course demo for the DeepEval course (section 22). Everything runs on GitHub's free runners for a public repo. No API keys, no secrets, no paid judge: the judge is `qwen2.5:3b` running inside the runner through Ollama. DeepEval telemetry is switched off.
 
 Verified with `deepeval==4.3.6` (December 2026). DeepEval ships often and scores can move between versions, so the version is pinned in `requirements.txt`.

@@ -1,5 +1,9 @@
 # RAG chatbot in Python (free, local)
 
+<!-- ADITEJUS-COURSE-LINK -->
+> Full video course on Udemy: [AI Agents & RAG in Python: Document Chat and Research Agent](https://www.udemy.com/course/ai-agents-rag-zero-to-production-build-3-real-llm-apps/?couponCode=REDDIT-NOV-FREE), coupon valid until Dec 23 2026, 10:29 IST (free for the first 100 learners).
+<!-- /ADITEJUS-COURSE-LINK -->
+
 Code for the ADITEJUS tutorial **"RAG Tutorial for Beginners: Free Python Chatbot (2026)"**. It's a chatbot that answers questions from your own PDFs and text files, and names the file it used. It runs on your laptop with Ollama and ChromaDB, with no API key and no bill.
 
 - Video: on the ADITEJUS channel, https://www.youtube.com/@aditejus (the tutorial publishes Sat 31 Oct 2026)

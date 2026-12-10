@@ -1,5 +1,9 @@
 # Claude Code free with Ollama (local models)
 
+<!-- ADITEJUS-COURSE-LINK -->
+> Full video course on Udemy: [Claude AI & Claude Code: Beginner to Production](https://www.udemy.com/course/claude-ai-claude-code-beginner-to-production/?couponCode=CLAUDE-BEST-DEC08), coupon valid until Dec 13 2026, 15:04 IST (lowest Udemy price in your country).
+<!-- /ADITEJUS-COURSE-LINK -->
+
 Code and commands for the ADITEJUS tutorial **"Claude Code Free with Ollama: Beginner Setup (2026)"**.
 
 **Honest note:** this runs the Claude Code *tool* (the coding agent in your terminal) with a free open model on your own computer. It is **not** Anthropic's Claude model. Local models cost nothing to run; Ollama's cloud models are paid per use.

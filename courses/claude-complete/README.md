@@ -1,5 +1,9 @@
 # Claude Complete Course: Beginner to Developer — code (Part B)
 
+<!-- ADITEJUS-COURSE-LINK -->
+> Full video course on Udemy: [Claude AI & Claude Code: Beginner to Production](https://www.udemy.com/course/claude-ai-claude-code-beginner-to-production/?couponCode=CLAUDE-BEST-DEC08), coupon valid until Dec 13 2026, 15:04 IST (lowest Udemy price in your country).
+<!-- /ADITEJUS-COURSE-LINK -->
+
 Code for lessons 9–14 of the ADITEJUS "Claude Complete Course". Every program runs **offline with a mock client** (`CLAUDE_MOCK=1`) and **for real** with an Anthropic API key in the environment. All companies, people and files are made up.
 
 Facts checked on official pages on **2026-10-30**: model `claude-haiku-5-5` (released 2026-10-07), $0.10 / $0.50 per million input/output tokens for prompts up to 100k tokens, cache read $0.01, 5-min cache write $0.125, batch −50% (platform.claude.com/docs/en/about-claude/pricing); thinking on by default and counted toward `max_tokens`, `temperature`/`top_p`/`top_k` and prefill return errors (platform.claude.com/docs/en/models/haiku-5-5/whats-new-haiku-5-5); structured outputs on all models without a beta header; prompt-cache minimum 512 tokens for Haiku 5.5; Claude Code 2.1.314 flags (`claude --help`, npm, code.claude.com/docs/en/headless.md); MCP Python SDK 2.3.0 (`MCPServer`, formerly FastMCP).
