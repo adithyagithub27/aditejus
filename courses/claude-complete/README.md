@@ -1,7 +1,7 @@
 # Claude Complete Course: Beginner to Developer — code (Part B)
 
 <!-- ADITEJUS-COURSE-LINK -->
-> Full video course on Udemy: [Claude AI & Claude Code: Beginner to Production](https://www.udemy.com/course/claude-ai-claude-code-beginner-to-production/?couponCode=CLAUDE-BEST-DEC08), coupon valid until Dec 13 2026, 15:04 IST (lowest Udemy price in your country).
+> Full video course on Udemy: [Claude AI & Claude Code: Beginner to Production](https://www.udemy.com/course/claude-ai-claude-code-beginner-to-production/?couponCode=ADITEJUS-DEC-CLAUDE), coupon valid until Dec 25 2026, 17:42 IST ($12.99).
 <!-- /ADITEJUS-COURSE-LINK -->
 
 Code for lessons 9–14 of the ADITEJUS "Claude Complete Course". Every program runs **offline with a mock client** (`CLAUDE_MOCK=1`) and **for real** with an Anthropic API key in the environment. All companies, people and files are made up.

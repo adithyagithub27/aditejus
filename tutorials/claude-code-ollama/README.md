@@ -1,7 +1,7 @@
 # Claude Code free with Ollama (local models)
 
 <!-- ADITEJUS-COURSE-LINK -->
-> Full video course on Udemy: [Claude AI & Claude Code: Beginner to Production](https://www.udemy.com/course/claude-ai-claude-code-beginner-to-production/?couponCode=CLAUDE-BEST-DEC08), coupon valid until Dec 13 2026, 15:04 IST (lowest Udemy price in your country).
+> Full video course on Udemy: [Claude AI & Claude Code: Beginner to Production](https://www.udemy.com/course/claude-ai-claude-code-beginner-to-production/?couponCode=ADITEJUS-DEC-CLAUDE), coupon valid until Dec 25 2026, 17:42 IST ($12.99).
 <!-- /ADITEJUS-COURSE-LINK -->
 
 Code and commands for the ADITEJUS tutorial **"Claude Code Free with Ollama: Beginner Setup (2026)"**.
